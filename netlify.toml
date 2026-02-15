@@ -1,0 +1,52 @@
+# Netlify Configuration for MedCare AI Chatbot
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Build command
+  command = "npm run build"
+  # Output directory
+  publish = "dist"
+
+[dev]
+  # Local development command
+  command = "npm run dev"
+  # Port the app runs on locally
+  port = 5173
+
+# Environment variables can be set via Netlify UI or in netlify.toml
+[context.production.environment]
+  VITE_APP_VERSION = "1.0.0"
+  VITE_APP_NAME = "MedCare AI"
+  VITE_ENABLE_ANALYTICS = "true"
+  VITE_ENABLE_DARK_MODE = "true"
+
+[context.deploy-preview.environment]
+  VITE_DEBUG_MODE = "true"
+
+# Redirect rules for SPA - send all requests to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Cache headers for static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Don't cache HTML files
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

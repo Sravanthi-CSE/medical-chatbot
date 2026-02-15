@@ -1,0 +1,26 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci",
+  "devCommand": "npm run dev",
+  "env": {
+    "VITE_APP_VERSION": "@app_version",
+    "VITE_APP_NAME": "MedCare AI",
+    "VITE_ENABLE_ANALYTICS": "true",
+    "VITE_ENABLE_DARK_MODE": "true"
+  },
+  "routes": [
+    {
+      "src": "^/(?!api).*",
+      "destination": "/index.html",
+      "status": 200
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/old-path",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
